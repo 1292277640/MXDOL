@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 MXDOL Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+NOTE ON SCOPE / 适用范围说明
+
+This MIT license covers the hardware design files (schematic, Gerber, BOM)
+and the basic firmware/code published in this repository. It does NOT cover:
+
+本 MIT 许可覆盖本仓库发布的硬件设计文件（原理图、Gerber、BOM）与基础固件/代码。**不包含**以下资产：
+
+1. The "MXDOL" name and logo / trademark — "MXDOL" 名称、标识与商标；
+2. Value-added firmware/UI layers (cloud media library, theme skins, branded boot animation) — 增值固件/UI 层；
+3. Technical support, bring-up guidance, production test fixtures — 技术支持、bring-up 指导、生产测试治具。
+
+Note: No certification dossier (FCC / CE-RED / CCC test reports) exists or is provided by the project. Certification is the responsibility of the adopting manufacturer.
+注：项目方不持有也不提供认证报告（FCC/CE-RED/CCC），认证由采用的制造商自行完成。
+
+These retained assets require a separate commercial license. See LICENSE-COMMERCIAL.md.
+上述保留资产需单独商业授权，见 LICENSE-COMMERCIAL.md。
