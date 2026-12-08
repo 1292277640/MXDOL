@@ -34,10 +34,10 @@
 
 | 路径 | 内容 | 状态 |
 |---|---|---|
-| `hardware/schematic.pdf` | 原理图 PDF（6 页，Schematic5 / V1.0） | ✅ 已上传 |
-| `hardware/schematic/` | 原理图 SVG 源文件（6 页，EDA 原生导出） | ✅ 已上传 |
-| `hardware/BOM.csv` | 物料清单（EDA 导出，2026-11-30 版） | ✅ 已上传 |
-| `hardware/gerber/` | Gerber 打板文件 | ⚠️ 待补充（旧版已失效，新版尚未生成） |
+| `hardware/gerber/` | Gerber 打板文件（zip，EDA 原生导出） | ✅ 已上传 |
+| `hardware/schematic.pdf` | 原理图 PDF（5 页） | ✅ 已上传 |
+| `hardware/schematic/` | 原理图 PNG 源文件（5 页，EDA 原生导出） | ✅ 已上传 |
+| `hardware/BOM.csv` | 物料清单（EDA 导出） | ✅ 已上传 |
 | `hardware/assembly/` | 位号图 / 装配图 | ⚠️ 待补充 |
 | `firmware/` | 固件骨架（ESP32-S3 主控 + PY32 I²C 从机 + NV3007 屏驱） | ⚠️ **实验性，未硬件验证** |
 | `docs/` | 公开设计文档（硬件架构、固件需求等；**不含 bring-up / 生产测试资料**） | 持续更新 |
