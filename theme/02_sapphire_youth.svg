@@ -1,34 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="MXDOL · 宝蓝青春系">
-<title>MXDOL · 宝蓝青春系</title>
-<rect width="900" height="560" fill="#0b1220"/>
-<rect x="0" y="0" width="900" height="86" fill="#152238"/>
-<rect x="0" y="85" width="900" height="2" fill="#4fb8ff"/>
+<title>MXDOL · 宝蓝青春系</title><rect width="900" height="560" fill="#0b1220"/>
+<rect x="0" y="0" width="900" height="86" fill="#152238"/><rect x="0" y="85" width="900" height="2" fill="#4fb8ff"/>
 <text x="30" y="42" fill="#eaf4ff" font-size="24" font-weight="700" font-family="sans-serif">MXDOL · 宝蓝青春系</text>
 <text x="30" y="69" fill="#4fb8ff" font-size="13" font-family="monospace">SAPPHIRE YOUTH  /  深蓝 + 宝蓝 + 冷白 · 科技冷调</text>
 <g transform="translate(230,104)">
   <title>MXDOL 户外团队通信器 · 五键一屏 · 猫眼</title>
   <defs>
-    <linearGradient id="sap_body" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3f4a41"/><stop offset=".55" stop-color="#252d26"/><stop offset="1" stop-color="#161b17"/>
-    </linearGradient>
-    <linearGradient id="sap_scr" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#12241b"/><stop offset="1" stop-color="#0a1510"/>
-    </linearGradient>
-    <radialGradient id="sap_glow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#5fd0c8" stop-opacity=".22"/><stop offset="1" stop-color="#5fd0c8" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="sap_body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f4a41"/><stop offset=".55" stop-color="#252d26"/><stop offset="1" stop-color="#161b17"/></linearGradient>
+    <linearGradient id="sap_scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12241b"/><stop offset="1" stop-color="#0a1510"/></linearGradient>
+    <radialGradient id="sap_glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5fd0c8" stop-opacity=".22"/><stop offset="1" stop-color="#5fd0c8" stop-opacity="0"/></radialGradient>
     <clipPath id="sap_clipL"><path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z"/></clipPath>
     <clipPath id="sap_irclipL"><circle cx="49" cy="35" r="24"/></clipPath>
     <clipPath id="sap_clipR"><path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z"/></clipPath>
     <clipPath id="sap_irclipR"><circle cx="49" cy="35" r="24"/></clipPath>
-    <radialGradient id="sap_irisGradL" cx="46%" cy="42%" r="62%">
-      <stop offset="0%" stop-color="#8ce4ff"/><stop offset="38%" stop-color="#29a9ed"/><stop offset="76%" stop-color="#156fbd"/><stop offset="100%" stop-color="#0a3d70"/>
-    </radialGradient>
-    <radialGradient id="sap_irisGradR" cx="46%" cy="42%" r="62%">
-      <stop offset="0%" stop-color="#8ce4ff"/><stop offset="38%" stop-color="#29a9ed"/><stop offset="76%" stop-color="#156fbd"/><stop offset="100%" stop-color="#0a3d70"/>
-    </radialGradient>
+    <radialGradient id="sap_irisGradL" cx="46%" cy="42%" r="62%"><stop offset="0%" stop-color="#8ce4ff"/><stop offset="38%" stop-color="#29a9ed"/><stop offset="76%" stop-color="#156fbd"/><stop offset="100%" stop-color="#0a3d70"/></radialGradient>
+    <radialGradient id="sap_irisGradR" cx="46%" cy="42%" r="62%"><stop offset="0%" stop-color="#8ce4ff"/><stop offset="38%" stop-color="#29a9ed"/><stop offset="76%" stop-color="#156fbd"/><stop offset="100%" stop-color="#0a3d70"/></radialGradient>
   </defs>
-
   <style>
     .lid-open{animation:lidOpen 5.2s ease-in-out infinite}
     .lid-shut{animation:lidShut 5.2s ease-in-out infinite}
@@ -41,149 +28,51 @@
     @keyframes gaze{0%,100%{transform:translate(0,0)}28%{transform:translate(-2.5px,1.5px)}62%{transform:translate(2.5px,-1.5px)}}
     @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
     @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
-    @media (prefers-reduced-motion:reduce){
-      .lid-open,.lid-shut,.pupil,.led,.spark,.spark2{animation:none}
-      .lid-shut{opacity:0}
-    }
+    @media (prefers-reduced-motion:reduce){.lid-open,.lid-shut,.pupil,.led,.spark,.spark2{animation:none}.lid-shut{opacity:0}}
   </style>
-
-  <!-- 天线 -->
   <rect x="82" y="20" width="11" height="26" rx="5.5" fill="#59645a"/>
-  <circle cx="87.5" cy="15" r="6.5" fill="#4fb8ff"/>
-  <circle cx="85.2" cy="12.8" r="2.2" fill="#b8f0ff" opacity=".9"/>
-
-  <!-- 机身 -->
+  <circle cx="87.5" cy="15" r="6.5" fill="#4fb8ff"/><circle cx="85.2" cy="12.8" r="2.2" fill="#b8f0ff" opacity=".9"/>
   <rect x="48" y="44" width="344" height="232" rx="28" fill="url(#sap_body)" stroke="#59645a" stroke-width="2"/>
-
-  <!-- 电源指示灯 -->
   <circle class="led" cx="372" cy="58" r="4.5" fill="#5fd0c8"/>
-
-  <!-- ===== 上排：五枚触摸按键 ===== -->
-  <g>
-    <rect x="76" y="74" width="49.6" height="30" rx="10" fill="#2b332b" stroke="#4d5a4b" stroke-width="1.4"/>
-    <text x="100.8" y="93" fill="#5fd0c8" font-size="9.5" font-family="monospace" text-anchor="middle" font-weight="bold">CH+</text>
-    <rect x="135.6" y="74" width="49.6" height="30" rx="10" fill="#2b332b" stroke="#4d5a4b" stroke-width="1.4"/>
-    <text x="160.4" y="93" fill="#5fd0c8" font-size="9.5" font-family="monospace" text-anchor="middle" font-weight="bold">CH−</text>
-    <rect x="195.2" y="74" width="49.6" height="30" rx="10" fill="#2b332b" stroke="#4d5a4b" stroke-width="1.4"/>
-    <text x="220" y="93" fill="#74b6de" font-size="9.5" font-family="monospace" text-anchor="middle" font-weight="bold">GRP</text>
-    <rect x="254.8" y="74" width="49.6" height="30" rx="10" fill="#f2795a" stroke="#ffb59c" stroke-width="1.4"/>
-    <text x="279.6" y="93" fill="#2c1206" font-size="9.5" font-family="monospace" text-anchor="middle" font-weight="bold">PTT</text>
-    <rect x="314.4" y="74" width="49.6" height="30" rx="10" fill="#2b332b" stroke="#4d5a4b" stroke-width="1.4"/>
-    <text x="339.2" y="93" fill="#4fb8ff" font-size="9.5" font-family="monospace" text-anchor="middle" font-weight="bold">OK</text>
-  </g>
-
-  <!-- ===== 编号徽标 1-5（对应五枚按键） ===== -->
-  <g font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" text-anchor="middle">
-    <circle cx="100.8" cy="60" r="9.5" fill="#5fd0c8" stroke="#0f1512" stroke-width="1.6"/><text x="100.8" y="64" fill="#12241b">1</text>
-    <circle cx="160.4" cy="60" r="9.5" fill="#5fd0c8" stroke="#0f1512" stroke-width="1.6"/><text x="160.4" y="64" fill="#12241b">2</text>
-    <circle cx="220" cy="60" r="9.5" fill="#74b6de" stroke="#0f1512" stroke-width="1.6"/><text x="220" y="64" fill="#0d1c26">3</text>
-    <circle cx="279.6" cy="60" r="9.5" fill="#f2795a" stroke="#0f1512" stroke-width="1.6"/><text x="279.6" y="64" fill="#2c1206">4</text>
-    <circle cx="339.2" cy="60" r="9.5" fill="#4fb8ff" stroke="#0f1512" stroke-width="1.6"/><text x="339.2" y="64" fill="#2c1206">5</text>
-  </g>
-
-  <!-- ===== 编号徽标 6：显示屏（机身左侧引出线） ===== -->
-  <g>
-    <line x1="37" y1="166" x2="66" y2="166" stroke="#4fb8ff" stroke-width="1.6"/>
-    <circle cx="26" cy="166" r="9.5" fill="#4fb8ff" stroke="#0f1512" stroke-width="1.6"/>
-    <text x="26" y="170" fill="#2c1206" font-size="11" font-weight="bold" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">6</text>
-  </g>
-
-  <!-- ===== 中部：显示屏 ===== -->
-  <rect x="70" y="110" width="300" height="128" rx="14" fill="#0c1310" stroke="#2b86c9" stroke-width="1.6" stroke-opacity=".65"/>
-  <rect x="76" y="116" width="288" height="116" rx="10" fill="url(#sap_scr)"/>
-
-  <!-- 屏幕辉光 -->
-  <circle cx="220" cy="166" r="76" fill="url(#sap_glow)"/>
-
-  <!-- ===== 背景层：波形叠加（低透明度，铺满屏幕做底纹） ===== -->
+  <g><rect x="74.8" y="62" width="52" height="36" rx="11" fill="#2b332b" stroke="#4d5a4b" stroke-width="1.5"/><text x="100.8" y="86" fill="#eaf4ff" font-size="17" font-weight="bold" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">1</text><rect x="134.4" y="62" width="52" height="36" rx="11" fill="#2b332b" stroke="#4d5a4b" stroke-width="1.5"/><text x="160.4" y="86" fill="#eaf4ff" font-size="17" font-weight="bold" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">2</text><rect x="194.0" y="62" width="52" height="36" rx="11" fill="#2b332b" stroke="#4d5a4b" stroke-width="1.5"/><text x="220.0" y="86" fill="#eaf4ff" font-size="17" font-weight="bold" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">3</text><rect x="253.6" y="62" width="52" height="36" rx="11" fill="#f2795a" stroke="#ffb59c" stroke-width="1.5"/><text x="279.6" y="86" fill="#2c1206" font-size="17" font-weight="bold" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">4</text><rect x="313.2" y="62" width="52" height="36" rx="11" fill="#2b332b" stroke="#4d5a4b" stroke-width="1.5"/><text x="339.2" y="86" fill="#eaf4ff" font-size="17" font-weight="bold" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">5</text></g>
+  <rect x="70" y="102" width="300" height="118" rx="14" fill="#0c1310" stroke="#2b86c9" stroke-width="1.6" stroke-opacity=".65"/>
+  <rect x="76" y="108" width="288" height="106" rx="10" fill="url(#sap_scr)"/>
+  <circle cx="220" cy="160" r="74" fill="url(#sap_glow)"/>
   <g opacity=".2">
-    <polyline points="76,152 88,132 100,170 112,142 124,178 136,128 148,162 160,120 172,160 184,136 196,174 208,126 220,166 232,134 244,180 256,130 268,160 280,122 292,168 304,138 316,176 328,128 340,162 352,134 364,168" fill="none" stroke="#5fd0c8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="76,190 92,178 108,200 124,172 140,194 156,166 172,196 188,176 204,202 220,170 236,198 252,174 268,200 284,168 300,196 316,174 332,198 348,172 364,192" fill="none" stroke="#4fb8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="76,146 88,128 100,164 112,136 124,172 136,124 148,156 160,116 172,154 184,130 196,168 208,122 220,160 232,130 244,174 256,126 268,154 280,118 292,162 304,134 316,170 328,124 340,156 352,130 364,162" fill="none" stroke="#5fd0c8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="76,182 92,170 108,192 124,164 140,186 156,158 172,188 188,168 204,194 220,162 236,190 252,166 268,192 284,160 300,188 316,166 332,190 348,164 364,184" fill="none" stroke="#4fb8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-
-  <!-- ===== 中央：TERM 终端字样（小号，居中） ===== -->
-  <text x="220" y="134" fill="#4fb8ff" font-size="14" font-family="monospace" font-weight="bold" letter-spacing="4" text-anchor="middle">TERM</text>
-  <text x="220" y="148" fill="#5fd0c8" font-size="7.5" font-family="monospace" letter-spacing="2.5" text-anchor="middle">READY</text>
-
-  <!-- ===== 一对猫眼（v31 固件同款）：左眼常睁，右眼开合交替 ===== -->
-  <!-- 左猫眼 -->
-  <g transform="translate(106,151)">
-    <path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z" fill="rgba(200,242,255,.055)" stroke="#eaf4ff" stroke-width="2.2" stroke-linejoin="round"/>
-    <g clip-path="url(#sap_clipL)">
-      <g class="pupil">
-        <g clip-path="url(#sap_irclipL)">
-          <circle cx="49" cy="35" r="24" fill="url(#sap_irisGradL)"/>
-          <g stroke="rgba(200,242,255,.26)" stroke-width="1" stroke-linecap="round">
-            <path d="M59 35 L72 35 M57.4 40.5 L68.3 46.3 M53.7 45.4 L60.2 54.8 M49 46 L49 58 M44.3 45.4 L37.8 54.8 M40.6 40.5 L29.7 46.3 M39 35 L26 35 M40.6 29.5 L29.7 23.7 M44.3 24.6 L37.8 15.2 M49 24 L49 12 M53.7 24.6 L60.2 15.2 M57.4 29.5 L68.3 23.7"/>
-          </g>
-          <g stroke="rgba(4,32,64,.35)" stroke-width="1.25" stroke-linecap="round">
-            <path d="M58.5 39 L69 45 M51 45.5 L55 57 M45 41 L33 49 M47 26 L41 15 M55 30 L64 21"/>
-          </g>
-        </g>
-        <circle cx="49" cy="35" r="22.5" fill="none" stroke="#06213a" stroke-width="2.4"/>
-        <circle cx="49" cy="35" r="10" fill="#03090f"/>
-        <circle cx="41" cy="26" r="6.2" fill="#fffdf4" opacity=".95"/>
-        <circle cx="56" cy="44" r="2.5" fill="#fffdf4" opacity=".6"/>
+  <rect x="79.8" y="114" width="42" height="13" rx="4" fill="#0a120e" stroke="#5fd0c8" stroke-width=".7" stroke-opacity=".55"/><text x="100.8" y="123.5" fill="#5fd0c8" font-size="8.4" font-family="monospace" font-weight="bold" text-anchor="middle">CH+</text><rect x="139.4" y="114" width="42" height="13" rx="4" fill="#0a120e" stroke="#5fd0c8" stroke-width=".7" stroke-opacity=".55"/><text x="160.4" y="123.5" fill="#5fd0c8" font-size="8.4" font-family="monospace" font-weight="bold" text-anchor="middle">CH−</text><rect x="199.0" y="114" width="42" height="13" rx="4" fill="#0a120e" stroke="#74b6de" stroke-width=".7" stroke-opacity=".55"/><text x="220.0" y="123.5" fill="#74b6de" font-size="8.4" font-family="monospace" font-weight="bold" text-anchor="middle">GRP</text><rect x="258.6" y="114" width="42" height="13" rx="4" fill="#0a120e" stroke="#f2795a" stroke-width=".7" stroke-opacity=".55"/><text x="279.6" y="123.5" fill="#f2795a" font-size="8.4" font-family="monospace" font-weight="bold" text-anchor="middle">PTT</text><rect x="318.2" y="114" width="42" height="13" rx="4" fill="#0a120e" stroke="#4fb8ff" stroke-width=".7" stroke-opacity=".55"/><text x="339.2" y="123.5" fill="#4fb8ff" font-size="8.4" font-family="monospace" font-weight="bold" text-anchor="middle">OK</text>
+  <text x="88" y="139" fill="#5fd0c8" font-size="9" font-family="monospace" letter-spacing=".3">433.920 MHz</text>
+  <text x="352" y="139" fill="#9aa197" font-size="8.5" font-family="monospace" letter-spacing=".3" text-anchor="end">7A2F</text>
+  <g class="lid-open"><g transform="translate(106,142)"><path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z" fill="rgba(255,246,223,.055)" stroke="#eaf4ff" stroke-width="2.2" stroke-linejoin="round"/>
+      <g clip-path="url(#sap_clipL)"><g class="pupil"><g clip-path="url(#sap_irclipL)">
+        <circle cx="49" cy="35" r="24" fill="url(#sap_irisGradL)"/>
+        <g stroke="rgba(200,242,255,.26)" stroke-width="1" stroke-linecap="round"><path d="M59 35 L72 35 M57.4 40.5 L68.3 46.3 M53.7 45.4 L60.2 54.8 M49 46 L49 58 M44.3 45.4 L37.8 54.8 M40.6 40.5 L29.7 46.3 M39 35 L26 35 M40.6 29.5 L29.7 23.7 M44.3 24.6 L37.8 15.2 M49 24 L49 12 M53.7 24.6 L60.2 15.2 M57.4 29.5 L68.3 23.7"/></g>
+        <g stroke="rgba(4,32,64,.35)" stroke-width="1.25" stroke-linecap="round"><path d="M58.5 39 L69 45 M51 45.5 L55 57 M45 41 L33 49 M47 26 L41 15 M55 30 L64 21"/></g>
       </g>
-    </g>
-    <path d="M 21 14 C 35 8 57 8 70 15" fill="none" stroke="#eaf4ff" stroke-opacity=".38" stroke-width="1.3" stroke-linecap="round"/>
-  </g>
-  <!-- 右猫眼 · 睁开 -->
-  <g class="lid-open">
-    <g transform="translate(250,151)"><g transform="translate(88,0) scale(-1,1)">
-    <path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z" fill="rgba(200,242,255,.055)" stroke="#eaf4ff" stroke-width="2.2" stroke-linejoin="round"/>
-    <g clip-path="url(#sap_clipR)">
-      <g class="pupil">
-        <g clip-path="url(#sap_irclipR)">
-          <circle cx="49" cy="35" r="24" fill="url(#sap_irisGradR)"/>
-          <g stroke="rgba(200,242,255,.26)" stroke-width="1" stroke-linecap="round">
-            <path d="M59 35 L72 35 M57.4 40.5 L68.3 46.3 M53.7 45.4 L60.2 54.8 M49 46 L49 58 M44.3 45.4 L37.8 54.8 M40.6 40.5 L29.7 46.3 M39 35 L26 35 M40.6 29.5 L29.7 23.7 M44.3 24.6 L37.8 15.2 M49 24 L49 12 M53.7 24.6 L60.2 15.2 M57.4 29.5 L68.3 23.7"/>
-          </g>
-          <g stroke="rgba(4,32,64,.35)" stroke-width="1.25" stroke-linecap="round">
-            <path d="M58.5 39 L69 45 M51 45.5 L55 57 M45 41 L33 49 M47 26 L41 15 M55 30 L64 21"/>
-          </g>
-        </g>
-        <circle cx="49" cy="35" r="22.5" fill="none" stroke="#06213a" stroke-width="2.4"/>
-        <circle cx="49" cy="35" r="10" fill="#03090f"/>
-        <circle cx="41" cy="26" r="6.2" fill="#fffdf4" opacity=".95"/>
-        <circle cx="56" cy="44" r="2.5" fill="#fffdf4" opacity=".6"/>
+      <circle cx="49" cy="35" r="22.5" fill="none" stroke="#06213a" stroke-width="2.4"/>
+      <circle cx="49" cy="35" r="10" fill="#03090f"/>
+      <circle cx="41" cy="26" r="6.2" fill="#fffdf4" opacity=".95"/><circle cx="56" cy="44" r="2.5" fill="#fffdf4" opacity=".6"/>
+      </g></g>
+      <path d="M 21 14 C 35 8 57 8 70 15" fill="none" stroke="#eaf4ff" stroke-opacity=".38" stroke-width="1.3" stroke-linecap="round"/></g></g><g class="lid-open"><g transform="translate(250,142)"><g transform="translate(88,0) scale(-1,1)"><path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z" fill="rgba(255,246,223,.055)" stroke="#eaf4ff" stroke-width="2.2" stroke-linejoin="round"/>
+      <g clip-path="url(#sap_clipR)"><g class="pupil"><g clip-path="url(#sap_irclipR)">
+        <circle cx="49" cy="35" r="24" fill="url(#sap_irisGradR)"/>
+        <g stroke="rgba(200,242,255,.26)" stroke-width="1" stroke-linecap="round"><path d="M59 35 L72 35 M57.4 40.5 L68.3 46.3 M53.7 45.4 L60.2 54.8 M49 46 L49 58 M44.3 45.4 L37.8 54.8 M40.6 40.5 L29.7 46.3 M39 35 L26 35 M40.6 29.5 L29.7 23.7 M44.3 24.6 L37.8 15.2 M49 24 L49 12 M53.7 24.6 L60.2 15.2 M57.4 29.5 L68.3 23.7"/></g>
+        <g stroke="rgba(4,32,64,.35)" stroke-width="1.25" stroke-linecap="round"><path d="M58.5 39 L69 45 M51 45.5 L55 57 M45 41 L33 49 M47 26 L41 15 M55 30 L64 21"/></g>
       </g>
-    </g>
-    <path d="M 21 14 C 35 8 57 8 70 15" fill="none" stroke="#eaf4ff" stroke-opacity=".38" stroke-width="1.3" stroke-linecap="round"/>
-    </g></g>
-  </g>
-  <!-- 右猫眼 · 闭上 -->
-  <g class="lid-shut">
-    <path d="M254 180 Q294 214 334 180" fill="none" stroke="#4fb8ff" stroke-width="9" stroke-linecap="round"/>
-    <path d="M258 173 Q294 199 330 173" fill="none" stroke="#b8f0ff" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>
-  </g>
-
-  <!-- HUD 顶行：频率 / 分组 -->
-  <text x="88" y="130" fill="#5fd0c8" font-size="9" font-family="monospace" letter-spacing=".3">433.920 MHz</text>
-  <text x="352" y="130" fill="#9aa197" font-size="8.5" font-family="monospace" letter-spacing=".3" text-anchor="end">7A2F</text>
-
-  <!-- HUD 底行：通道号居中 + 左右角标 -->
-  <text x="220" y="222" fill="#4fb8ff" font-size="13" font-family="monospace" font-weight="bold" letter-spacing="2" text-anchor="middle">CH 03</text>
-  <g fill="#5fd0c8">
-    <rect x="166" y="128" width="2.6" height="5" rx="1"/>
-    <rect x="170.5" y="125" width="2.6" height="8" rx="1"/>
-    <rect x="175" y="122" width="2.6" height="11" rx="1"/>
-    <rect x="179.5" y="119" width="2.6" height="14" rx="1" opacity=".28"/>
-  </g>
-  <text x="352" y="216" fill="#9aa197" font-size="8" font-family="monospace" letter-spacing=".3" text-anchor="end">GRP</text>
-
-  <!-- 屏幕小星点 -->
-  <path class="spark" d="M112 148 l1.5 4.2 4.2 1.5 -4.2 1.5 -1.5 4.2 -1.5 -4.2 -4.2 -1.5 4.2 -1.5 Z" fill="#4fb8ff" opacity=".7"/>
-  <path class="spark2" d="M332 150 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z" fill="#74b6de" opacity=".6"/>
-
-  <!-- ===== 下部：品牌 + 喇叭孔 ===== -->
-  <text x="80" y="256" fill="#4fb8ff" font-size="12.5" font-weight="bold" letter-spacing="2.5">MXDOL</text>
-  <text x="142" y="256" fill="#6d786c" font-size="9" font-family="monospace" letter-spacing="1">FIELD · 01</text>
-  <g fill="#101510">
-    <circle cx="292" cy="248" r="2.6"/><circle cx="302" cy="248" r="2.6"/><circle cx="312" cy="248" r="2.6"/><circle cx="322" cy="248" r="2.6"/><circle cx="332" cy="248" r="2.6"/><circle cx="342" cy="248" r="2.6"/><circle cx="352" cy="248" r="2.6"/>
-    <circle cx="292" cy="259" r="2.6"/><circle cx="302" cy="259" r="2.6"/><circle cx="312" cy="259" r="2.6"/><circle cx="322" cy="259" r="2.6"/><circle cx="332" cy="259" r="2.6"/><circle cx="342" cy="259" r="2.6"/><circle cx="352" cy="259" r="2.6"/>
-  </g>
+      <circle cx="49" cy="35" r="22.5" fill="none" stroke="#06213a" stroke-width="2.4"/>
+      <circle cx="49" cy="35" r="10" fill="#03090f"/>
+      <circle cx="41" cy="26" r="6.2" fill="#fffdf4" opacity=".95"/><circle cx="56" cy="44" r="2.5" fill="#fffdf4" opacity=".6"/>
+      </g></g>
+      <path d="M 21 14 C 35 8 57 8 70 15" fill="none" stroke="#eaf4ff" stroke-opacity=".38" stroke-width="1.3" stroke-linecap="round"/></g></g></g><g class="lid-shut"><path d="M254 171 Q294 205 334 171" fill="none" stroke="#4fb8ff" stroke-width="9" stroke-linecap="round"/><path d="M258 164 Q294 190 330 164" fill="none" stroke="#b8f0ff" stroke-width="3.4" stroke-linecap="round" opacity=".5"/></g>
+  <text x="220" y="207" fill="#4fb8ff" font-size="12" font-family="monospace" font-weight="bold" letter-spacing="2" text-anchor="middle">CH 03</text>
+  <g fill="#5fd0c8"><rect x="166" y="133" width="2.6" height="5" rx="1"/><rect x="170.5" y="130" width="2.6" height="8" rx="1"/><rect x="175" y="127" width="2.6" height="11" rx="1"/><rect x="179.5" y="124" width="2.6" height="14" rx="1" opacity=".28"/></g>
+  <text x="352" y="206" fill="#9aa197" font-size="8" font-family="monospace" letter-spacing=".3" text-anchor="end">GRP</text>
+  <path class="spark" d="M112 157 l1.5 4.2 4.2 1.5 -4.2 1.5 -1.5 4.2 -1.5 -4.2 -4.2 -1.5 4.2 -1.5 Z" fill="#4fb8ff" opacity=".7"/>
+  <path class="spark2" d="M332 159 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z" fill="#74b6de" opacity=".6"/>
+  <text x="220" y="240" fill="#4fb8ff" font-size="12.5" font-weight="bold" letter-spacing="2.5" text-anchor="middle">MXDOL</text>
+  <circle cx="150" cy="250" r="13" fill="#b8f0ff" opacity=".10"/><circle cx="150" cy="250" r="9" fill="#0a120e" stroke="#2b86c9" stroke-width="1"/><circle cx="150" cy="250" r="6" fill="#b8f0ff"/><circle cx="148" cy="248" r="2" fill="#fffdf4" opacity=".85"/><g><circle class="led" cx="182" cy="251" r="3" fill="#5fd0c8"/><circle class="led" cx="198" cy="251" r="3" fill="#5fd0c8"/><circle class="led" cx="214" cy="251" r="3" fill="#4fb8ff"/><circle class="led" cx="230" cy="251" r="3" fill="#4fb8ff"/><circle class="led" cx="246" cy="251" r="3" fill="#5fd0c8"/><circle class="led" cx="262" cy="251" r="3" fill="#5fd0c8"/></g>
+  <g fill="#101510"><circle cx="62" cy="246" r="2.6"/><circle cx="74" cy="246" r="2.6"/><circle cx="86" cy="246" r="2.6"/><circle cx="98" cy="246" r="2.6"/><circle cx="342" cy="246" r="2.6"/><circle cx="354" cy="246" r="2.6"/><circle cx="366" cy="246" r="2.6"/><circle cx="378" cy="246" r="2.6"/><circle cx="62" cy="257" r="2.6"/><circle cx="74" cy="257" r="2.6"/><circle cx="86" cy="257" r="2.6"/><circle cx="98" cy="257" r="2.6"/><circle cx="342" cy="257" r="2.6"/><circle cx="354" cy="257" r="2.6"/><circle cx="366" cy="257" r="2.6"/><circle cx="378" cy="257" r="2.6"/></g>
 </g>
-<rect x="0" y="444" width="900" height="116" fill="#152238"/>
-<rect x="30" y="470" width="106" height="42" rx="8" fill="#0b1220" stroke="#ffffff" stroke-opacity=".18"/><text x="83" y="496" fill="#93a9bf" font-size="11" font-family="monospace" text-anchor="middle">页面底</text><rect x="156" y="470" width="106" height="42" rx="8" fill="#4fb8ff" stroke="#ffffff" stroke-opacity=".18"/><text x="209" y="496" fill="#0b1220" font-size="11" font-family="monospace" text-anchor="middle">主强调</text><rect x="282" y="470" width="106" height="42" rx="8" fill="#eaf4ff" stroke="#ffffff" stroke-opacity=".18"/><text x="335" y="496" fill="#0b1220" font-size="11" font-family="monospace" text-anchor="middle">冷白文字</text><rect x="408" y="470" width="106" height="42" rx="8" fill="#5fd0c8" stroke="#ffffff" stroke-opacity=".18"/><text x="461" y="496" fill="#0b1220" font-size="11" font-family="monospace" text-anchor="middle">青绿点缀</text>
-</svg>
+<rect x="0" y="444" width="900" height="116" fill="#152238"/><rect x="30" y="470" width="106" height="42" rx="8" fill="#0b1220" stroke="#ffffff" stroke-opacity=".18"/><text x="83" y="496" fill="#93a9bf" font-size="11" font-family="monospace" text-anchor="middle">页面底</text><rect x="156" y="470" width="106" height="42" rx="8" fill="#4fb8ff" stroke="#ffffff" stroke-opacity=".18"/><text x="209" y="496" fill="#0b1220" font-size="11" font-family="monospace" text-anchor="middle">主强调</text><rect x="282" y="470" width="106" height="42" rx="8" fill="#eaf4ff" stroke="#ffffff" stroke-opacity=".18"/><text x="335" y="496" fill="#0b1220" font-size="11" font-family="monospace" text-anchor="middle">冷白文字</text><rect x="408" y="470" width="106" height="42" rx="8" fill="#5fd0c8" stroke="#ffffff" stroke-opacity=".18"/><text x="461" y="496" fill="#0b1220" font-size="11" font-family="monospace" text-anchor="middle">青绿点缀</text></svg>
