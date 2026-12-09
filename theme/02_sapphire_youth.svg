@@ -5,26 +5,26 @@
 <rect x="0" y="85" width="900" height="2" fill="#4fb8ff"/>
 <text x="30" y="42" fill="#eaf4ff" font-size="24" font-weight="700" font-family="sans-serif">MXDOL · 宝蓝青春系</text>
 <text x="30" y="69" fill="#4fb8ff" font-size="13" font-family="monospace">SAPPHIRE YOUTH  /  深蓝 + 宝蓝 + 冷白 · 科技冷调</text>
-<g transform="translate(230,104) scale(1)">
+<g transform="translate(230,104)">
   <title>MXDOL 户外团队通信器 · 五键一屏 · 猫眼</title>
   <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="sap_body" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#3f4a41"/><stop offset=".55" stop-color="#252d26"/><stop offset="1" stop-color="#161b17"/>
     </linearGradient>
-    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="sap_scr" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#12241b"/><stop offset="1" stop-color="#0a1510"/>
     </linearGradient>
-    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+    <radialGradient id="sap_glow" cx=".5" cy=".5" r=".5">
       <stop offset="0" stop-color="#5fd0c8" stop-opacity=".22"/><stop offset="1" stop-color="#5fd0c8" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="clipL"><path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z"/></clipPath>
-    <clipPath id="irclipL"><circle cx="49" cy="35" r="24"/></clipPath>
-    <clipPath id="clipR"><path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z"/></clipPath>
-    <clipPath id="irclipR"><circle cx="49" cy="35" r="24"/></clipPath>
-    <radialGradient id="irisGradL" cx="46%" cy="42%" r="62%">
+    <clipPath id="sap_clipL"><path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z"/></clipPath>
+    <clipPath id="sap_irclipL"><circle cx="49" cy="35" r="24"/></clipPath>
+    <clipPath id="sap_clipR"><path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z"/></clipPath>
+    <clipPath id="sap_irclipR"><circle cx="49" cy="35" r="24"/></clipPath>
+    <radialGradient id="sap_irisGradL" cx="46%" cy="42%" r="62%">
       <stop offset="0%" stop-color="#8ce4ff"/><stop offset="38%" stop-color="#29a9ed"/><stop offset="76%" stop-color="#156fbd"/><stop offset="100%" stop-color="#0a3d70"/>
     </radialGradient>
-    <radialGradient id="irisGradR" cx="46%" cy="42%" r="62%">
+    <radialGradient id="sap_irisGradR" cx="46%" cy="42%" r="62%">
       <stop offset="0%" stop-color="#8ce4ff"/><stop offset="38%" stop-color="#29a9ed"/><stop offset="76%" stop-color="#156fbd"/><stop offset="100%" stop-color="#0a3d70"/>
     </radialGradient>
   </defs>
@@ -53,7 +53,7 @@
   <circle cx="85.2" cy="12.8" r="2.2" fill="#b8f0ff" opacity=".9"/>
 
   <!-- 机身 -->
-  <rect x="48" y="44" width="344" height="232" rx="28" fill="url(#body)" stroke="#59645a" stroke-width="2"/>
+  <rect x="48" y="44" width="344" height="232" rx="28" fill="url(#sap_body)" stroke="#59645a" stroke-width="2"/>
 
   <!-- 电源指示灯 -->
   <circle class="led" cx="372" cy="58" r="4.5" fill="#5fd0c8"/>
@@ -90,10 +90,10 @@
 
   <!-- ===== 中部：显示屏 ===== -->
   <rect x="70" y="110" width="300" height="128" rx="14" fill="#0c1310" stroke="#2b86c9" stroke-width="1.6" stroke-opacity=".65"/>
-  <rect x="76" y="116" width="288" height="116" rx="10" fill="url(#scr)"/>
+  <rect x="76" y="116" width="288" height="116" rx="10" fill="url(#sap_scr)"/>
 
   <!-- 屏幕辉光 -->
-  <circle cx="220" cy="166" r="76" fill="url(#glow)"/>
+  <circle cx="220" cy="166" r="76" fill="url(#sap_glow)"/>
 
   <!-- ===== 背景层：波形叠加（低透明度，铺满屏幕做底纹） ===== -->
   <g opacity=".2">
@@ -109,10 +109,10 @@
   <!-- 左猫眼 -->
   <g transform="translate(106,151)">
     <path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z" fill="rgba(200,242,255,.055)" stroke="#eaf4ff" stroke-width="2.2" stroke-linejoin="round"/>
-    <g clip-path="url(#clipL)">
+    <g clip-path="url(#sap_clipL)">
       <g class="pupil">
-        <g clip-path="url(#irclipL)">
-          <circle cx="49" cy="35" r="24" fill="url(#irisGradL)"/>
+        <g clip-path="url(#sap_irclipL)">
+          <circle cx="49" cy="35" r="24" fill="url(#sap_irisGradL)"/>
           <g stroke="rgba(200,242,255,.26)" stroke-width="1" stroke-linecap="round">
             <path d="M59 35 L72 35 M57.4 40.5 L68.3 46.3 M53.7 45.4 L60.2 54.8 M49 46 L49 58 M44.3 45.4 L37.8 54.8 M40.6 40.5 L29.7 46.3 M39 35 L26 35 M40.6 29.5 L29.7 23.7 M44.3 24.6 L37.8 15.2 M49 24 L49 12 M53.7 24.6 L60.2 15.2 M57.4 29.5 L68.3 23.7"/>
           </g>
@@ -132,10 +132,10 @@
   <g class="lid-open">
     <g transform="translate(250,151)"><g transform="translate(88,0) scale(-1,1)">
     <path d="M 44 3 C 66 3 82 17 84 35 C 86 53 68 67 44 67 C 20 67 2 53 4 35 C 6 17 22 3 44 3 Z" fill="rgba(200,242,255,.055)" stroke="#eaf4ff" stroke-width="2.2" stroke-linejoin="round"/>
-    <g clip-path="url(#clipR)">
+    <g clip-path="url(#sap_clipR)">
       <g class="pupil">
-        <g clip-path="url(#irclipR)">
-          <circle cx="49" cy="35" r="24" fill="url(#irisGradR)"/>
+        <g clip-path="url(#sap_irclipR)">
+          <circle cx="49" cy="35" r="24" fill="url(#sap_irisGradR)"/>
           <g stroke="rgba(200,242,255,.26)" stroke-width="1" stroke-linecap="round">
             <path d="M59 35 L72 35 M57.4 40.5 L68.3 46.3 M53.7 45.4 L60.2 54.8 M49 46 L49 58 M44.3 45.4 L37.8 54.8 M40.6 40.5 L29.7 46.3 M39 35 L26 35 M40.6 29.5 L29.7 23.7 M44.3 24.6 L37.8 15.2 M49 24 L49 12 M53.7 24.6 L60.2 15.2 M57.4 29.5 L68.3 23.7"/>
           </g>
