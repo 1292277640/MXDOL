@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MXDOL 皮肤动态原型 — 静态图 + 运行时动画</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0d12;color:#d8d8e0;font-family:-apple-system,"Microsoft YaHei",sans-serif;padding:28px 20px 40px}
+h1{font-size:20px;font-weight:600;margin-bottom:6px;color:#fff}
+.lead{font-size:13px;color:#9a9aa8;margin-bottom:24px;line-height:1.7}
+.lead b{color:#7ec8ff;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1400px}
+.card{background:#16161e;border:1px solid #2a2a36;border-radius:14px;overflow:hidden}
+.card-hd{padding:14px 16px 12px;border-bottom:1px solid #262632}
+.card-hd h2{font-size:15px;font-weight:600;color:#fff;margin-bottom:3px}
+.card-hd p{font-size:11.5px;color:#88889a}
+.screen{position:relative;height:210px;background:#08080d;overflow:hidden;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.75)}
+.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.label{position:absolute;top:10px;left:12px;font-size:10px;color:#5a5a6a;letter-spacing:.5px;z-index:5}
+.img{position:absolute;image-rendering:auto;user-select:none}
+/* sunken 文字槽 — 豆包方板贴图方案（静态高光直接 blit，固件零成本）
+   底图 = 从豆包(13)/(14)抠出的发光方板 PNG；文字层运行时叠上去。
+   这样高光/圆角/内渐变全是贴图，固件只需 gfx_blit，不用发光原语。 */
+.sunken{position:absolute;left:28.5%;width:43%;top:20%;height:47%}
+.sunken .panel{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.sunken .val-big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1}
+.sunken .v1{font-size:26px;font-weight:700;color:#fff4dc;text-shadow:0 1px 2px rgba(0,0,0,.8);font-variant-numeric:tabular-nums}
+.sunken .v2{font-size:10px;color:#8fa;letter-spacing:1.5px}
+.ctrl{padding:14px 16px 16px;border-top:1px solid #262632}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.row:last-child{margin-bottom:0}
+.row label{font-size:11.5px;color:#9a9aa8;min-width:74px}
+input[type=range]{flex:1;height:3px;accent-color:#5acf}
+button{background:#22222e;color:#c8c8d4;border:1px solid #3a3a48;border-radius:7px;
+  padding:6px 12px;font-size:11.5px;cursor:pointer}
+button:hover{background:#2c2c3a;border-color:#5acf}
+button.on{background:#1c3a52;border-color:#5acf;color:#9fe0ff}
+.val{font-size:11px;color:#7ec8ff;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.note{margin-top:18px;max-width:1400px;background:#14141c;border:1px solid #262632;border-radius:12px;padding:16px 18px;font-size:12.5px;color:#a0a0b0;line-height:1.8}
+.note b{color:#d8d8e0;font-weight:600}
+.note code{background:#20202a;padding:1px 6px;border-radius:4px;color:#8fd0ff;font-size:11.5px}
+.warn{color:#ffb26b}
+</style>
+</head>
+<body>
+<h1>MXDOL 皮肤动态原型</h1>
+<p class="lead">静态 AI 抠图只做底图，动态全部运行时叠加。<b>所有动画绑定真值</b>——拖动滑块模拟真实信号，松手归零则静止（文档 25 §6 铁律：禁止假动画）。</p>
+
+<div class="grid">
+
+<!-- ============ 猫眼 ============ -->
+<div class="card">
+  <div class="card-hd"><h2>对讲 · 猫眼</h2><p>眨眼 + 虹膜随 RSSI 平移（±3px 安全窗）</p></div>
+  <div class="screen" id="scr-eye">
+    <span class="label">EYE / RSSI-DRIVEN</span>
+    <div class="stage">
+      <img class="img" id="eyeL" src="asset/eye_blue.png" style="width:24%;left:3.1%">
+      <img class="img" id="eyeR" src="asset/eye_blue.png" style="width:24%;left:73.1%;transform:scaleX(-1)">
+    </div>
+    <div class="sunken"><img class="panel" src="asset/panel_blue.png" alt=""><div class="val-big"><span class="v1" id="eyeVal">-47</span><span class="v2">dBm · RSSI</span></div></div>
+  </div>
+  <div class="ctrl">
+    <div class="row"><label>RSSI 信号</label><input type="range" id="rssi" min="0" max="100" value="70"><span class="val" id="rssiV">70</span></div>
+    <div class="row"><label>自动眨眼</label><button id="blinkBtn" class="on">开</button><button id="blinkNow">手动眨一次</button></div>
+    <div class="row" style="font-size:11px;color:#6a6a7a">虹膜偏移 <span id="eyeOff" style="color:#7ec8ff">+2px</span> · 眨眼 = 底图+虹膜 → 闭眼弧线</div>
+  </div>
+</div>
+
+<!-- ============ 黑胶 ============ -->
+<div class="card">
+  <div class="card-hd"><h2>媒体库 · 黑胶</h2><p>盘面旋转 + 磁带进度 + 空闲极慢空转</p></div>
+  <div class="screen" id="scr-vinyl">
+    <span class="label">VINYL / PLAYBACK-DRIVEN</span>
+    <div class="stage">
+      <img class="img" id="vinylL" src="asset/vinyl_blue.png" style="width:24%;left:3.2%">
+      <img class="img" id="vinylR" src="asset/vinyl_blue.png" style="width:24%;left:73.2%">
+      <div id="tape" style="position:absolute;bottom:52px;left:16%;width:68%;height:3px;background:#2a2a38;border-radius:2px;overflow:hidden">
+        <div id="tapeFill" style="height:100%;width:30%;background:linear-gradient(90deg,#b06,#f93);box-shadow:0 0 8px #f93"></div>
+      </div>
+    </div>
+    <div class="sunken"><img class="panel" src="asset/panel_gold.png" alt=""><div class="val-big"><span class="v1" id="vinylVal">00:42</span><span class="v2" id="vinylState">PLAY · 进度</span></div></div>
+  </div>
+  <div class="ctrl">
+    <div class="row"><label>播放进度</label><input type="range" id="prog" min="0" max="100" value="30"><span class="val" id="progV">30%</span></div>
+    <div class="row"><label>播放状态</label><button id="playBtn" class="on">播放中</button><button id="idleBtn">空闲空转</button></div>
+    <div class="row" style="font-size:11px;color:#6a6a7a">转速 <span id="rpm" style="color:#7ec8ff">33.3 rpm</span> · 高光环形对称，随转不违和</div>
+  </div>
+</div>
+
+<!-- ============ 喇叭 ============ -->
+<div class="card">
+  <div class="card-hd"><h2>收音 · 喇叭</h2><p>锥盆微幅缩放 + 光晕呼吸（音量驱动）</p></div>
+  <div class="screen" id="scr-spk">
+    <span class="label">SPEAKER / VOLUME-DRIVEN</span>
+    <div class="stage">
+      <div id="haloL" style="position:absolute;width:28%;aspect-ratio:1;border-radius:50%;left:2.5%;background:radial-gradient(circle,rgba(90,207,255,.28),transparent 70%)"></div>
+      <div id="haloR" style="position:absolute;width:28%;aspect-ratio:1;border-radius:50%;right:2.5%;background:radial-gradient(circle,rgba(90,207,255,.28),transparent 70%)"></div>
+      <img class="img" id="spkL" src="asset/speaker_blue.png" style="width:33%;left:0">
+      <img class="img" id="spkR" src="asset/speaker_blue.png" style="width:33%;right:0">
+    </div>
+    <div class="sunken"><img class="panel" src="asset/panel_blue.png" alt=""><div class="val-big"><span class="v1" id="spkVal">45</span><span class="v2">VOL · 音量电平</span></div></div>
+  </div>
+  <div class="ctrl">
+    <div class="row"><label>音量电平</label><input type="range" id="vol" min="0" max="100" value="45"><span class="val" id="volV">45</span></div>
+    <div class="row"><label>信号源</label><button id="spkLive" class="on">实时音量</button><button id="spkStatic">静音静止</button></div>
+    <div class="row" style="font-size:11px;color:#6a6a7a">锥盆缩放 <span id="spkScale" style="color:#7ec8ff">1.00×</span> · 光晕随电平呼吸</div>
+  </div>
+</div>
+
+</div>
+
+<div class="note">
+<b>关键结论：</b>静态抠图（<code>抠图输出/*.png</code>）只负责纹理与造型；上表的动态全部由运行时绘制/图层变换产生，两者独立。<br>
+<b class="warn">注意真值绑定：</b>猫眼虹膜绑 RSSI、黑胶转速绑播放状态、喇叭缩放绑音量。真值归零 → 静止，不冒充工作状态。<br>
+<b>切层要求：</b>猫眼虹膜已是独立 52×52 图层（现有 <code>g_eye_iris_l/r</code>）；黑胶高光做了环形对称；喇叭锥盆/光晕须单独层才能缩放；半圆表刻度/指针本就运行时画（另见文档 34 §3）。
+</div>
+
+<script>
+// ---------- 猫眼 ----------
+let blinkOn=true, blinkTimer=null, eyePhase=0;
+const eyeL=document.getElementById('eyeL'), eyeR=document.getElementById('eyeR');
+const rssi=document.getElementById('rssi'), rssiV=document.getElementById('rssiV'), eyeOff=document.getElementById('eyeOff');
+function eyeOffset(){const v=+rssi.value;return v>50?2:-2}
+function applyEye(){
+  const off=eyeOffset(); rssiV.textContent=rssi.value; eyeOff.textContent=(off>0?'+':'')+off+'px';
+  document.getElementById('eyeVal').textContent='-'+(20+Math.round(+rssi.value*0.55));
+  /* No top override: absolute img in a flex .stage is vertically centered
+     by align-items:center. Setting top here was pinning the eyes to the top. */
+  eyeL.style.left='calc(3.1% + '+off+'px)'; eyeR.style.left='calc(73.1% + '+off+'px)';
+}
+rssi.addEventListener('input',applyEye); applyEye();
+function blink(){
+  eyeL.style.transform='scaleY(0.08)'; eyeR.style.transform='scaleX(-1) scaleY(0.08)';
+  setTimeout(()=>{eyeL.style.transform=''; eyeR.style.transform='scaleX(-1)'},130);
+}
+function scheduleBlink(){clearTimeout(blinkTimer); if(!blinkOn)return; blinkTimer=setTimeout(()=>{blink();scheduleBlink()},1800+Math.random()*2600)}
+scheduleBlink();
+document.getElementById('blinkBtn').onclick=e=>{blinkOn=!blinkOn;e.target.textContent=blinkOn?'开':'关';e.target.classList.toggle('on',blinkOn);scheduleBlink()};
+document.getElementById('blinkNow').onclick=blink;
+
+// ---------- 黑胶 ----------
+let play=true, angle=0, lastT=performance.now(), spin=0;
+const vinylL=document.getElementById('vinylL'), vinylR=document.getElementById('vinylR');
+const prog=document.getElementById('prog'), progV=document.getElementById('progV');
+const tapeFill=document.getElementById('tapeFill'), rpm=document.getElementById('rpm'), playBtn=document.getElementById('playBtn'), idleBtn=document.getElementById('idleBtn');
+function updVinyl(){progV.textContent=prog.value+'%';tapeFill.style.width=prog.value+'%';
+  const sec=Math.round(243*prog.value/100); document.getElementById('vinylVal').textContent=
+    String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+prog.addEventListener('input',updVinyl); updVinyl();
+function setPlay(on){play=on;playBtn.classList.toggle('on',on);idleBtn.classList.toggle('on',!on);rpm.textContent=on?'33.3 rpm':'0.6 rpm (空转)';
+  document.getElementById('vinylState').textContent=on?'PLAY · 进度':'IDLE · 空转'}
+playBtn.onclick=()=>setPlay(true); idleBtn.onclick=()=>setPlay(false);
+function vinylTick(now){
+  const dt=(now-lastT)/1000; lastT=now;
+  spin+=(play?200:3.6)*dt; // 33.3rpm≈200deg/s ; 空转极慢
+  vinylL.style.transform='rotate('+spin+'deg)'; vinylR.style.transform='rotate('+spin+'deg)';
+  requestAnimationFrame(vinylTick);
+}
+requestAnimationFrame(vinylTick);
+
+// ---------- 喇叭 ----------
+let spkLive=true, spkLevel=45;
+const spkL=document.getElementById('spkL'), spkR=document.getElementById('spkR');
+const haloL=document.getElementById('haloL'), haloR=document.getElementById('haloR');
+const vol=document.getElementById('vol'), volV=document.getElementById('volV'), spkScale=document.getElementById('spkScale');
+const spkLiveBtn=document.getElementById('spkLive'), spkStaticBtn=document.getElementById('spkStatic');
+vol.addEventListener('input',()=>{spkLevel=+vol.value;volV.textContent=vol.value;
+  document.getElementById('spkVal').textContent=vol.value});
+function setSpkLive(on){spkLive=on;spkLiveBtn.classList.toggle('on',on);spkStaticBtn.classList.toggle('on',!on)}
+spkLiveBtn.onclick=()=>setSpkLive(true); spkStaticBtn.onclick=()=>setSpkLive(false);
+function spkTick(now){
+  const lv=spkLive?spkLevel:0;
+  const wobble=spkLive?(Math.sin(now/90)*0.012*(lv/100)):0;
+  const sc=1+wobble;
+  spkL.style.transform='scale('+sc.toFixed(3)+')'; spkR.style.transform='scale('+sc.toFixed(3)+')';
+  spkScale.textContent=sc.toFixed(3)+'×';
+  const op=spkLive?(0.12+0.5*(lv/100)+wobble*2):0.05;
+  const hs=1+0.08*(lv/100)+wobble*3;
+  haloL.style.opacity=op; haloR.style.opacity=op;
+  haloL.style.transform='scale('+hs.toFixed(3)+')'; haloR.style.transform='scale('+hs.toFixed(3)+')';
+  requestAnimationFrame(spkTick);
+}
+requestAnimationFrame(spkTick);
+</script>
+</body>
+</html>
